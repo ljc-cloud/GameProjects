@@ -56,13 +56,17 @@
 
 ## 四、每周任务卡
 
-### 阶段 0 · 环境（W0，约 2 小时）
+### 阶段 0 · 环境（W0，约 2 小时）✅ 已完成 2026-12-11
 
-- [ ] 在 `URP-HighFidelity.asset` 勾选 **Depth Texture**、**Opaque Texture**
-- [ ] 新建 `Assets/_Study/` 作为学习区（下划线置顶，和工程资源分开）
-- [ ] 打开 **Window → Analysis → Frame Debugger**，跑一次 SampleScene，认出 `DrawOpaqueObjects` / `DrawTransparentObjects` / `CopyDepth`
-- [ ] 故意写一个语法错误的 shader，观察 Console 报错行号怎么定位
+- [x] 在三个 URP Asset 上勾选 **Depth Texture**、**Opaque Texture**（当前生效的是 `URP-HighFidelity`，但质量等级可切换，三个都改才不会被坑）
+- [x] 新建 `Assets/_Study/` 作为学习区（下划线置顶，和工程资源分开）
+- [x] 打开 **Window → Analysis → Frame Debugger**，跑一次 SampleScene，认出 `DrawOpaqueObjects` / `DrawTransparentObjects` / `CopyDepth`
+- [x] 故意写一个语法错误的 shader，观察 Console 报错行号怎么定位
 - [ ] 装 **RenderDoc**（可选，阶段 5 才用得上）
+
+**实际耗时比预估长**，岔路出在 `CopyDepth` 找不到：Renderer 上默认启用的 SSAO 用的是 Depth Normals 输入，管线因此改走 `DepthNormalPrepass`，`CopyDepth` 根本不会入队。关掉 SSAO 后恢复标准路径。这条经验已记入下方坑清单。
+
+**另一个副产品**：`BreakMe` 里我埋的"第三个错误"其实是 warning（隐式截断），不是 error —— HLSL 允许 `float3 → float2` 截断，只报警告。已更正该文件。
 
 **产出**：一帧 Frame Debugger 的截图，标出各 Pass 顺序。
 

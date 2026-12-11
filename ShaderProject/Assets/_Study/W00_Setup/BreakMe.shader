@@ -57,7 +57,7 @@ Shader "Study/W00_BreakMe"
 
             Varyings vert (Attributes v)
             {
-                Varyings o
+                Varyings o;
                 o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
                 o.uv = float3(v.uv, _Tint);
                 return o;
@@ -66,7 +66,8 @@ Shader "Study/W00_BreakMe"
             half4 frag (Varyings i) : SV_Target
             {
                 float2 screenUV = GetNormalizedScreenSpaceUV(i.positionCS);
-                float  d = _CameraDepthTexture.Sample(sampler_CameraDepthTexture, screenUV).r;
+                #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+                float d = SampleSceneDepth(screenUV);
                 return _Color * (d * _Tint + i.uv.x);
             }
             ENDHLSL
@@ -94,11 +95,20 @@ Shader "Study/W00_BreakMe"
 //          这也顺带证明了：只勾 URP Asset 的 Depth Texture 不够，
 //          shader 里还得主动声明并采样。
 //
-//  错误 3（类型不匹配）
-//    现象：error: cannot implicitly convert from 'float3' to 'float2'
-//    原因：o.uv 是 float2，右边给了 float3。HLSL 不做隐式截断。
+//  错误 3（类型不匹配）—— 更正：这一条其实是 warning，不是 error
+//    现象：Shader warning: implicit truncation of vector type  (BreakMe.shader:62)
+//    原因：o.uv 是 float2，右边给了 float3。HLSL 允许"隐式截断"，
+//          只报警告，shader 照样编译通过、照样运行。
 //    改法：o.uv = v.uv * _Tint;    // 或 float3 拆开用 .xy
-//    教训：读类型报错比读文字报错快 —— 看到 convert 就知道是维度问题。
+//    教训：不报错 ≠ 没问题。静默截断是复杂 shader 里最难查的一类 bug，
+//          Console 里只有黄色警告，很容易一路 Build 过去。
+//          真正的类型 error 出现在"反向"：把 float3 赋给 float4（如 SV_POSITION），
+//          那才会报 cannot implicitly convert from 'float3' to 'float4'。
+//
+//  额外一条（你实际踩到的）
+//    现象：Shader error: Unexpected ';' in #include directive
+//    原因：#include 是预处理指令，行尾不能加分号。
+//    教训：预处理指令不是语句，别把 C# 的分号习惯带进来。
 //
 //  修完之后运行画面可能还是黑的/乱的，无所谓。
 //  这个 shader 是用来练报错的，不是用来看的。
