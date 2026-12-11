@@ -1,0 +1,146 @@
+# ==========================================================================
+# Unity — 基于 GitHub 官方模板 Unity.gitignore 改写
+# https://github.com/github/gitignore/blob/main/Unity.gitignore
+#
+# 本仓库根目录是 D:\GameProjects，Unity 工程位于 ShaderProject\ 子目录，
+# 因此官方模板中根目录锚定的 "/xxx" 规则改为无前导斜杠（匹配任意层级）
+# 或 "**/" 前缀，其余规则保持官方原样。
+#
+# 新增 Unity 工程放到本目录下时无需再改此文件。
+# ==========================================================================
+
+.utmp/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.log
+
+# Memory Profiler 生成的文件，可能体积很大且含敏感数据
+[Mm]emory[Cc]aptures/
+
+# 录屏文件体积可能很大
+[Rr]ecordings/
+
+# 如需忽略 Asset Store 工具插件，取消注释
+# **/[Aa]ssets/AssetStoreTools*
+
+# JetBrains Rider 自动生成的插件
+**/[Aa]ssets/Plugins/Editor/JetBrains*
+# JetBrains Rider 个人层设置
+*.DotSettings.user
+
+# Visual Studio 缓存目录
+.vs/
+
+# Gradle 缓存目录
+.gradle/
+
+# VS / MD / Consulo 自动生成的解决方案与工程文件
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vsconfig
+
+# Unity3D 生成的 meta 文件
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D 崩溃报告文件
+sysinfo.txt
+
+# Mono 自动生成的文件
+.dirstamp
+mono_crash.*
+tmpinst-dir.stamp
+
+# 构建产物
+**/*_BackUpThisFolder_ButDontShipItWithYourGame/
+**/*_BurstDebugInformation_DoNotShip/
+*.apk
+*.aab
+*.obb
+*.unitypackage
+*.unitypackage.meta
+*.app
+
+# Crashlytics 生成文件
+crashlytics-build.properties
+
+# Blender 备份文件
+**/[Aa]ssets/**/*.blend1
+**/[Aa]ssets/**/*.blend1.meta
+
+# TouchDesigner 缓存文件
+**/[Aa]ssets/**/TDImportCache/
+**/[Aa]ssets/**/TDImportCache.meta
+
+# Unity 崩溃恢复文件
+**/[Aa]ssets/_Recovery/
+**/[Aa]ssets/_Recovery.meta
+
+# Addressables 默认忽略项（用户自定义前）
+**/[Aa]ssets/AddressableAssetsData/*/addressables_content_state.bin
+**/[Aa]ssets/AddressableAssetsData/*/addressables_content_state.bin.meta
+**/[Aa]ssets/AddressableAssetsData/link.xml
+**/[Aa]ssets/AddressableAssetsData/link.xml.meta
+**/[Aa]ssets/Addressables_Temp/
+**/[Aa]ssets/Addressables_Temp.meta
+**/[Aa]ssets/StreamingAssets/aa/
+**/[Aa]ssets/StreamingAssets/aa.meta
+ServerData/
+
+# EDM4U 生成文件
+**/[Aa]ssets/GeneratedLocalRepo/
+**/[Aa]ssets/GeneratedLocalRepo.meta
+
+# Android Gradle 生成文件
+**/[Aa]ssets/Plugins/Android/**/*.gradle.backup*
+**/[Aa]ssets/Plugins/Android/**/local.properties
+
+# Test Framework 生成文件
+**/[Aa]ssets/Resources/PerformanceTestRunInfo.json
+**/[Aa]ssets/Resources/PerformanceTestRunInfo.json.meta
+**/[Aa]ssets/Resources/PerformanceTestRunSettings.json
+**/[Aa]ssets/Resources/PerformanceTestRunSettings.json.meta
+**/[Aa]ssets/InitTestScene*.unity
+**/[Aa]ssets/InitTestScene*.unity.meta
+
+# Visual Scripting 自动生成文件
+**/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers/
+**/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers.meta
+**/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
+**/[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db.meta
+
+# UI Toolkit 自动生成文件
+UIElementsSchema/
+
+# Assets 目录内的自动生成缓存
+**/[Aa]ssets/[Ss]ceneDependencyCache*
+
+# ==========================================================================
+# 编辑器 / 操作系统
+# ==========================================================================
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
