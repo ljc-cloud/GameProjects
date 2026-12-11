@@ -74,16 +74,24 @@
 
 ### 阶段 1 · 图形学地基（W1–W3）
 
-#### W1 · 坐标空间与变换
+#### W1 · 坐标空间与变换 ✅ 已完成 2026-12-11
 
 学：Object → World → View → Clip → NDC → Screen；`UNITY_MATRIX_MVP` 已经过时，URP 用 `TransformObjectToHClip`；法线要用 `TransformObjectToWorldNormal`（非等比缩放下不能直接用模型矩阵）。
 
 做：`Assets/_Study/W01_Coordinate/`
-- [ ] 写一个 Unlit shader，输出**世界空间坐标当颜色**（`i.worldPos.xyz * 0.1`）
-- [ ] 改成输出**模型空间**坐标，对比两者差异，理解为什么移动物体会让颜色变化
-- [ ] 画一个 3x3 的方块阵列，观察同一 shader 在每个物体上的表现
+- [x] 写一个 Unlit shader，输出**世界空间坐标当颜色**（`i.worldPos.xyz * 0.1`）
+- [x] 改成输出**模型空间**坐标，对比两者差异，理解为什么移动物体会让颜色变化
+- [x] 画一个 3x3 的方块阵列，观察同一 shader 在每个物体上的表现
 
 验收：能对着画面解释「为什么这个物体的红色是 1.2 而那个是 -0.3」。
+
+**实际产物**
+- `W01_VertexRamp.shader`：8 个顶点 → 整面渐变，先建立"顶点着色器只跑 8 次、片元着色器跑几万次"的直觉
+- `W01_SpaceModes.shader`：三档切换（模型 / 世界 / 距相机多远），靠 `_Mode` 滑条对比
+- 关键理解：`positionOS` 是"顶点在物体自己身上"的坐标，与物体被摆在哪无关；"在哪"存在 Transform 里，只有 `TransformObjectToWorld` 才把它加进去
+- 相机也是物体 → 观察空间的数值随相机移动而变，世界空间不变
+
+**教学调整**：一开始讲太快（默认对方懂"顶点/矩阵/插值"），后来改为先给现象、再定义每个词，效果明显好转。后续按"一次只讲一个概念 + 一个 2 分钟实验 + 一个检验问题"的节奏走。
 
 坑：`_WorldSpaceCameraPos` 是 `float3` 但常被当 `float4` 用；`mul` 与 `UnityObjectToClipPos` 的顺序。
 

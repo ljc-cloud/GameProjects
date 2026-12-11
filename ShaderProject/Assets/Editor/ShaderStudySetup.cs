@@ -176,6 +176,50 @@ namespace ShaderStudy.EditorTools
         }
 
         // ---------------------------------------------------------------
+        // 5. 生成 W1 用的 3x3 方块阵列
+        //    9 个方块共用同一个材质，但世界坐标不同 —— 用来对比
+        //    "模型空间 9 个一样" vs "世界空间 9 个各不相同"
+        // ---------------------------------------------------------------
+        [MenuItem("Tools/Shader 学习/5 - 生成 3x3 测试方块阵列", false, 5)]
+        public static void CreateTestGrid()
+        {
+            var shader = Shader.Find("Study/W01_SpaceModes");
+            if (shader == null)
+            {
+                Debug.LogError("[ShaderStudy] 找不到 Shader 'Study/W01_SpaceModes'，等 Unity 编译完再试");
+                return;
+            }
+
+            const string matPath = "Assets/_Study/W01_Coordinate/W01_SpaceModes.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, matPath);
+                AssetDatabase.SaveAssets();
+            }
+
+            var root = new GameObject("W01_Grid");
+            Undo.RegisterCreatedObjectUndo(root, "Create W01 Grid");
+
+            for (int x = -1; x <= 1; x++)
+            {
+                for (int y = -1; y <= 1; y++)
+                {
+                    GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    go.name = "Grid_" + (x + 1) + "_" + (y + 1);
+                    go.transform.SetParent(root.transform);
+                    go.transform.position = new Vector3(x * 2f, y * 2f, 0f);
+                    go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+                    Undo.RegisterCreatedObjectUndo(go, "Create W01 Grid");
+                }
+            }
+
+            Debug.Log("[ShaderStudy] 3x3 阵列已生成（z = 0，间距 2），材质：" + matPath +
+                      "\n相机在 (0,1,-10)，正好能看到整块阵列。");
+        }
+
+        // ---------------------------------------------------------------
         private static void EnsureFolder(string path)
         {
             if (AssetDatabase.IsValidFolder(path)) return;
