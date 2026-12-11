@@ -25,7 +25,8 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Mode: 1
+    - _Mode: 2
     - _Scale: 0.25
+    - _ViewRange: 30
     m_Colors: []
   m_BuildTextureStacks: []

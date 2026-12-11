@@ -284,6 +284,7 @@ Assets/
 - [ ] **Frame Debugger 里找不到 `CopyDepth`**：若 Renderer 上开了 SSAO 这类需要 Depth Normals 的特性（`ConfigureInput(ScriptableRenderPassInput.Normal)`），管线会强制走 `DepthNormalPrepass`，`requiresDepthCopyPass` 恒为 false，CopyDepth 从不入队（`UniversalRenderer.cs:692 / 860 / 1151`）。要找的是 `DepthNormalPrepass`
 - [ ] MSAA 开启时深度可能走 resolve-in-copy 路径，`CopyDepth` 的 Render Target 尺寸/内容与预期不同
 - [ ] `Linear` 色彩空间下把 `sRGB` 贴图当线性数据（颜色发灰/过亮）
+- [ ] **片元着色器里的 `positionCS` 是屏幕像素坐标，不是 −1~1 的裁剪坐标**。照顶点阶段的公式写 `xy / w * 0.5 + 0.5`，会得到几万这么大的数、全部被截成 1 → 整个物体变成纯黄。片元里应写 `positionCS.xy / GetScaledScreenParams().xy`，或直接用 `GetNormalizedScreenSpaceUV()`（`UniversalRenderer` 内部就是除法 + 平台 Y 翻转）。判据：**出现无过渡的纯色，先怀疑数值溢出**
 - [ ] 用了内置管线 API（`UnityObjectToClipPos` / `_MainTex` 直接用）— URP 里要么没定义要么语义不同
 - [ ] `#pragma multi_compile` 忘了声明，阴影/多光源不生效
 - [ ] 顶点色/UV 通道用错通道号（`TEXCOORD0` vs `TEXCOORD1`）
