@@ -96,14 +96,21 @@
 
 坑：`_WorldSpaceCameraPos` 是 `float3` 但常被当 `float4` 用；`mul` 与 `UnityObjectToClipPos` 的顺序。
 
-#### W2 · 光照数学（不调用 URP 光照函数）
+#### W2 · 光照数学（进行中）
 
 学：Lambert（`N·L`）、Blinn-Phong（`N·H`）、Fresnel（`1 - N·V`）、法线归一化为什么不能省。
 
+> 更正（原先写的 `_WorldSpaceLightPos0` / `_LightColor0` 是内置管线变量，URP 里没有）：
+> URP 用 `GetMainLight()`（内部读 `_MainLightPosition` / `_MainLightColor`，见 `Input.hlsl`、`RealtimeLights.hlsl`）。
+> 方向光的 `.direction` 是**从物体指向光源**的方向（CPU 端取 `-light.forward`，`InitializeLightConstants_Common` 第 1751 行）。
+
 做：`W02_Lighting/`
-- [ ] 手写 Blinn-Phong：自己取 `_WorldSpaceLightPos0`、`_LightColor0`、环境光，三种分量用三个 `Toggle` 分别开关
-- [ ] 加上 Fresnel 边缘光，调出「电竞风」描边发光
-- [ ] 把这个 shader 放到 30 个球上，观察与 URP 内置 `Lit` 的差异
+- [x] 法线：`W02_NormalColor` — 球是渐变、Cube 每面纯色；旋转时世界法线变、模型法线不变（球因旋转对称而看不出变化）
+- [x] 光照方向：`W02_LightDirection` — 把 `GetMainLight().direction` 当颜色画；旋转 Directional Light 看整体变色
+- [ ] 点积 → Lambert：`N·L`，让方块随灯光变亮变暗
+- [ ] 手写 Blinn-Phong：Lambert + 高光（半角向量）+ 环境光，用几个 Toggle 分别开关
+- [ ] 加上 Fresnel 边缘光
+- [ ] 放到多个球上，和 URP 内置 `Lit` 对比
 
 验收：能说清 `N·L` 为什么在背面会变成 0、以及为什么高光要用半角向量。
 
