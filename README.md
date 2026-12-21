@@ -27,14 +27,14 @@
 |---|---|---|---|
 | W0 | 环境与调试：Frame Debugger、深度可视化、报错定位练习 | ✅ 完成 | 2026-12-11 |
 | W1 | 坐标链：模型空间 / 世界空间 / 观察空间 / 屏幕空间 | ✅ 完成 | 2026-12-11 |
-| W2 | 光照数学：法线 ✅ / 光照方向 ✅ / 点积·Lambert ⏳ 待验证 / 高光·Fresnel 未开始 | 🔄 **进行中** | — |
+| W2 | 光照数学：法线 ✅ / 光照方向 ✅ / 点积·Lambert ✅ / 高光·Blinn-Phong ⏳ 待验证 / Fresnel 未开始 | 🔄 **进行中** | — |
 | W3 | 纹理、法线贴图、色彩空间 | ⬜ 未开始 | — |
 | W4–W6 | Shader Graph | ⬜ 未开始 | — |
 | W7–W9 | 手写 URP HLSL | ⬜ 未开始 | — |
 | W10–W12 | 特效与屏幕空间 | ⬜ 未开始 | — |
 | W13–W14 | 性能与综合 | ⬜ 未开始 | — |
 
-**最近一次更新：2026-12-15**
+**最近一次更新：2026-12-21**
 
 ---
 
@@ -44,12 +44,12 @@
 
 1. **法线** ✅ — 「出厂数据 vs 场景实际朝向」的讲法最终被接受
 2. **光照方向** ✅ — `GetMainLight().direction`（从物体指向光源）
+3. **点积 → Lambert** ✅ — 用户答对了"背面为什么黑"；纠正过一个常见误解：灯在正上方时，`mainLight.direction` 朝**上**（指向光源），球顶法线与它同向 → 点积 1 → 最亮（用户曾答成 −1，把"光射下的方向"当成了 L）
 
-**正在做**：点积 → Lambert。`W02_Lambert.shader` 已给出，等用户在 Unity 里跑并回答检验题。
+**正在做**：高光（Blinn-Phong）。`W02_BlinnPhong.shader` 已给出，等用户在 Unity 里跑并回答检验题。
 
 **剩余**：
-- [ ] 验证 `W02_Lambert`（球面亮部朝光源、背面黑；`_RawMode` 看负值）
-- [ ] Blinn-Phong 高光（半角向量 H）
+- [ ] 验证 `W02_BlinnPhong`（高光随相机/灯光移动；`_Gloss` 调大小）
 - [ ] 环境光 + Fresnel 边缘光
 - [ ] 多个球对比 URP 内置 `Lit`
 
@@ -58,6 +58,7 @@ W2 文件在 `ShaderProject/Assets/_Study/W02_Lighting/`：
 - `W02_NormalColor.shader` — 法线当颜色（球渐变 / Cube 每面纯色；模型 vs 世界法线）
 - `W02_LightDirection.shader` — `GetMainLight().direction` 当颜色
 - `W02_Lambert.shader` — `dot(N, L)` → `saturate`；`_RawMode` 可看负值
+- `W02_BlinnPhong.shader` — Lambert + `pow(dot(N,H), _Gloss)` 高光 + 环境光
 
 **本轮教学踩的坑（接手的助手注意）**：
 - 我预测"转球时世界法线会变"是**错的**——球旋转对称，对球而言世界法线场不变；模型法线才变。用 **Cube** 才能演示"世界法线随旋转改变"。
