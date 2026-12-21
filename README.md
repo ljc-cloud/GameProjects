@@ -27,7 +27,7 @@
 |---|---|---|---|
 | W0 | 环境与调试：Frame Debugger、深度可视化、报错定位练习 | ✅ 完成 | 2026-12-11 |
 | W1 | 坐标链：模型空间 / 世界空间 / 观察空间 / 屏幕空间 | ✅ 完成 | 2026-12-11 |
-| W2 | 光照数学：法线 ✅ / 光照方向 ✅ / 点积·Lambert ✅ / 高光·Blinn-Phong ✅ / Fresnel ⏳ 待验证 | 🔄 **进行中** | — |
+| W2 | 光照数学：法线 / 光照方向 / 点积·Lambert / 高光·Blinn-Phong / Fresnel | ✅ 完成 | 2026-12-21 |
 | W3 | 纹理、法线贴图、色彩空间 | ⬜ 未开始 | — |
 | W4–W6 | Shader Graph | ⬜ 未开始 | — |
 | W7–W9 | 手写 URP HLSL | ⬜ 未开始 | — |
@@ -38,34 +38,35 @@
 
 ---
 
-## 三、下一步：W2 光照（★ 从这里接）
+## 三、下一步：W3 纹理、法线与色彩（★ 从这里接）
 
-**W2 进行中**。已完成并验证：
+**W2 光照已完成**（2026-12-21）。下一步 W3：给物体贴图。
 
-1. **法线** ✅ — 「出厂数据 vs 场景实际朝向」的讲法最终被接受
-2. **光照方向** ✅ — `GetMainLight().direction`（从物体指向光源）
-3. **点积 → Lambert** ✅ — 用户答对了"背面为什么黑"；纠正过一个常见误解：灯在正上方时，`mainLight.direction` 朝**上**（指向光源），球顶法线与它同向 → 点积 1 → 最亮（用户曾答成 −1，把"光射下的方向"当成了 L）
+要按顺序引入的概念（仍然一次一个）：
 
-4. **高光（Blinn-Phong）** ✅ — 一开始"移动相机高光不动"，原因是白色基底 + 白色光让漫反射饱和、把高光淹没；加 `_SpecOnly` 调试开关并调暗 `_BaseColor` 后确认高光确实随相机移动
+1. **UV** — 纹理贴在表面的哪个位置
+2. **采样纹理** — 用 UV 从图片里取颜色
+3. **Tiling / Offset** — `TRANSFORM_TEX`
+4. **法线贴图** — 用图片记录朝向，伪造凹凸（切线空间是难点）
+5. **色彩空间** — sRGB / Linear、贴图 Import 设置
 
-**正在做**：Fresnel 边缘光。已加进 `W02_BlinnPhong.shader`（`_FresnelColor/_FresnelPower/_FresnelStrength/_FresnelOnly`），等用户验证。
+做法照旧：先给现象、一个概念配一个 ≤2 分钟实验 + 检验问题，用户答对再推进。
 
-**剩余**：
-- [ ] 验证 Fresnel 边缘光（边缘亮、中心不亮；移动相机边缘跟着轮廓；与灯光无关）
-- [ ] 多个球对比 URP 内置 `Lit`
+W3 目录已建：`ShaderProject/Assets/_Study/W03_Texture/`；建议复制 `W02.unity` 新建 `W03.unity`。
 
-W2 文件在 `ShaderProject/Assets/_Study/W02_Lighting/`：
+**W2 交付物**（`ShaderProject/Assets/_Study/W02_Lighting/`）：
 
-- `W02_NormalColor.shader` — 法线当颜色（球渐变 / Cube 每面纯色；模型 vs 世界法线）
-- `W02_LightDirection.shader` — `GetMainLight().direction` 当颜色
-- `W02_Lambert.shader` — `dot(N, L)` → `saturate`；`_RawMode` 可看负值
-- `W02_BlinnPhong.shader` — Lambert + `pow(dot(N,H), _Gloss)` 高光 + 环境光 + Fresnel 边缘光
+- `W02_NormalColor` / `W02_LightDirection` / `W02_Lambert` / `W02_BlinnPhong`
+- `W02.unity` 场景
+- 与 URP `Lit` 对比的结论：缺少 **额外光源循环**、**阴影坐标/关键词**、**环境反射（IBL）**、**PBR 模型** —— 详见路线图 W2 段
 
-**本轮教学踩的坑（接手的助手注意）**：
-- 我预测"转球时世界法线会变"是**错的**——球旋转对称，对球而言世界法线场不变；模型法线才变。用 **Cube** 才能演示"世界法线随旋转改变"。
-- 用"两把尺子/坐标系"讲法线差异没讲通；改用 **"出厂数据（模型） vs 场景里实际朝向（世界）"** 才通。
-- 用户会反复确认同一个概念，不要换着花样堆新类比，回到最朴素的说法 + 一个可操作实验。
-- **"效果看不见"先怀疑被别的项盖住**：白底 + 白光时漫反射饱和，高光看不出来。给 shader 加 `_SpecOnly` / `_FresnelOnly` 这类"只看这一项"的调试开关，并提醒用户确认看的是 **Game 视图**（移动 Main Camera 不影响 Scene 视图）。
+**教学备注（继续遵守）**：
+
+- 先现象后原理；一次只讲一个概念
+- 给 shader 加"只看某一项"的调试开关（`_SpecOnly` / `_FresnelOnly`），效果看不见时先怀疑被别的项盖住
+- 提醒用户确认在看 **Game 视图**（移动 Main Camera 不影响 Scene 视图）
+- 用户会在一个概念上反复来回，不要急，保持最朴素的讲法 + 一个可操作实验
+- 用户预测出错时直说，并给出可对照的代码/现象证据（如 `GetMainLight()` 的 `shadowAttenuation = 1`）
 
 ---
 

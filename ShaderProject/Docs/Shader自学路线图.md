@@ -96,7 +96,7 @@
 
 坑：`_WorldSpaceCameraPos` 是 `float3` 但常被当 `float4` 用；`mul` 与 `UnityObjectToClipPos` 的顺序。
 
-#### W2 · 光照数学（进行中）
+#### W2 · 光照数学 ✅ 已完成 2026-12-21
 
 学：Lambert（`N·L`）、Blinn-Phong（`N·H`）、Fresnel（`1 - N·V`）、法线归一化为什么不能省。
 
@@ -107,10 +107,16 @@
 做：`W02_Lighting/`
 - [x] 法线：`W02_NormalColor` — 球是渐变、Cube 每面纯色；旋转时世界法线变、模型法线不变（球因旋转对称而看不出变化）
 - [x] 光照方向：`W02_LightDirection` — 把 `GetMainLight().direction` 当颜色画；旋转 Directional Light 看整体变色
-- [ ] 点积 → Lambert：`N·L`，让方块随灯光变亮变暗
-- [ ] 手写 Blinn-Phong：Lambert + 高光（半角向量）+ 环境光，用几个 Toggle 分别开关
-- [ ] 加上 Fresnel 边缘光
-- [ ] 放到多个球上，和 URP 内置 `Lit` 对比
+- [x] 点积 → Lambert：`W02_Lambert` — `N·L`，`saturate` 钳负数；`_RawMode` 可看负数
+- [x] 手写 Blinn-Phong：`W02_BlinnPhong` — Lambert + 高光（半角向量）+ 环境光
+- [x] 加上 Fresnel 边缘光：`N·V`，`pow(1 - N·V, _FresnelPower)`；与灯无关（公式里没有 L）
+- [x] 放到多个球上，和 URP 内置 `Lit` 对比
+
+**对比 Lit 得到的三条差距**（= 后面 W7–W9 要补的）：
+- **额外光源**：我们只调 `GetMainLight()`；Lit 还会遍历 `GetAdditionalLightsCount()/GetAdditionalLight()` 并算距离衰减
+- **阴影**：`GetMainLight()` 无参版本的 `shadowAttenuation = 1`；要阴影需 `TransformWorldToShadowCoord` + 带参 `GetMainLight(shadowCoord)` + `multi_compile _MAIN_LIGHT_SHADOWS*`
+- **环境反射**：我们只有常量 `_BaseColor * _Ambient`；Lit 采样天空盒/Reflection Probe（IBL）
+- **高光模型**：Blinn-Phong（经验公式） vs PBR（GGX 微表面 + 能量守恒）
 
 验收：能说清 `N·L` 为什么在背面会变成 0、以及为什么高光要用半角向量。
 

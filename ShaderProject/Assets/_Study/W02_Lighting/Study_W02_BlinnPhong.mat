@@ -25,9 +25,14 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Ambient: 0.1
-    - _Gloss: 32
+    - _Ambient: 0
+    - _FresnelOnly: 0
+    - _FresnelPower: 8
+    - _FresnelStrength: 1
+    - _Gloss: 256
+    - _SpecOnly: 1
     - _SpecStrength: 1
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.15686275, g: 0.15686275, b: 0.15686275, a: 1}
+    - _FresnelColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
