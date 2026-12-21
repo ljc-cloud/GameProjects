@@ -25,6 +25,11 @@ Shader "Study/W02_BlinnPhong"
         _Ambient ("环境光强度", Range(0, 1)) = 0.1
         _Gloss ("高光锐度（越大亮斑越小）", Range(1, 256)) = 32
         _SpecStrength ("高光强度", Range(0, 2)) = 1
+        _SpecOnly ("只看高光（调试用）", Range(0, 1)) = 0
+        _FresnelColor ("边缘光颜色", Color) = (1, 1, 1, 1)
+        _FresnelPower ("边缘光锐度（越大越窄）", Range(1, 8)) = 3
+        _FresnelStrength ("边缘光强度", Range(0, 2)) = 1
+        _FresnelOnly ("只看边缘光（调试用）", Range(0, 1)) = 0
     }
 
     SubShader
@@ -54,6 +59,11 @@ Shader "Study/W02_BlinnPhong"
                 float  _Ambient;
                 float  _Gloss;
                 float  _SpecStrength;
+                float  _SpecOnly;
+                float4 _FresnelColor;
+                float  _FresnelPower;
+                float  _FresnelStrength;
+                float  _FresnelOnly;
             CBUFFER_END
 
             struct Attributes
@@ -99,7 +109,20 @@ Shader "Study/W02_BlinnPhong"
                 // ---- 环境光 ----
                 float3 ambient = _BaseColor.rgb * _Ambient;
 
-                return half4(diffuse + specular + ambient, 1.0);
+                // ---- Fresnel 边缘光 ----
+                // N·V：表面正对相机时 = 1；掠射（球的边缘）时接近 0
+                // 1 - N·V 在边缘接近 1，pow 之后只有边缘亮
+                float NdotV = saturate(dot(N, V));
+                float fresnel = pow(1.0 - NdotV, _FresnelPower) * _FresnelStrength;
+                float3 rim = _FresnelColor.rgb * fresnel;
+
+                // 调试：只看某一项，排除其他项干扰
+                if (_SpecOnly > 0.5)
+                    return half4(specular, 1.0);
+                if (_FresnelOnly > 0.5)
+                    return half4(rim, 1.0);
+
+                return half4(diffuse + specular + ambient + rim, 1.0);
             }
             ENDHLSL
         }
