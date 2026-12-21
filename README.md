@@ -28,7 +28,7 @@
 | W0 | 环境与调试：Frame Debugger、深度可视化、报错定位练习 | ✅ 完成 | 2026-12-11 |
 | W1 | 坐标链：模型空间 / 世界空间 / 观察空间 / 屏幕空间 | ✅ 完成 | 2026-12-11 |
 | W2 | 光照数学：法线 / 光照方向 / 点积·Lambert / 高光·Blinn-Phong / Fresnel | ✅ 完成 | 2026-12-21 |
-| W3 | 纹理、法线贴图、色彩空间 | ⬜ 未开始 | — |
+| W3 | 纹理：UV ✅ / 采样 ✅ / Tiling ✅ / 贴图+光照 ⏳ 待验证 / 法线贴图·色彩空间 未开始 | 🔄 **进行中** | — |
 | W4–W6 | Shader Graph | ⬜ 未开始 | — |
 | W7–W9 | 手写 URP HLSL | ⬜ 未开始 | — |
 | W10–W12 | 特效与屏幕空间 | ⬜ 未开始 | — |
@@ -40,19 +40,27 @@
 
 ## 三、下一步：W3 纹理、法线与色彩（★ 从这里接）
 
-**W2 光照已完成**（2026-12-21）。下一步 W3：给物体贴图。
+**W3 进行中**。已完成并验证：
 
-要按顺序引入的概念（仍然一次一个）：
+1. **UV** ✅ — `W03_UVColor` 把 UV 当颜色；Cube 每面一套 UV、球是整张展开图（有接缝）
+2. **采样纹理** ✅ — `W03_TextureSample` 用 `SAMPLE_TEXTURE2D` 取 `W03_Checker.png`；确认"没光照是因为根本没算"，不是被贴图替代
+3. **Tiling / Offset** ✅ — 用户答出 `Tiling=(0,0)` 时 UV 恒为 Offset、表面成纯色
 
-1. **UV** — 纹理贴在表面的哪个位置
-2. **采样纹理** — 用 UV 从图片里取颜色
-3. **Tiling / Offset** — `TRANSFORM_TEX`
-4. **法线贴图** — 用图片记录朝向，伪造凹凸（切线空间是难点）
-5. **色彩空间** — sRGB / Linear、贴图 Import 设置
+**正在做**：贴图 + 光照合并成标准材质雏形。`W03_LitTextured.shader` 已给出（albedo 进漫反射与环境光，高光暂为白色），等用户验证。
+
+**剩余**：
+- [ ] 法线贴图（切线空间是难点）；故意按 Default 类型导入看错误，再改 Normal map
+- [ ] 高光贴图 / 光滑度贴图
+- [ ] 色彩空间（sRGB / Linear、贴图 Import 设置）
+
+W3 文件（`ShaderProject/Assets/_Study/W03_Texture/`）：
+
+- `W03_UVColor.shader` — UV 当颜色
+- `W03_TextureSample.shader` — 采样贴图 + `TRANSFORM_TEX`
+- `W03_LitTextured.shader` — 贴图 + Lambert/Blinn-Phong 光照
+- `W03_Checker.png` — 256×256 测试棋盘（顶部红条 = v≈1，左侧绿条 = u≈0）
 
 做法照旧：先给现象、一个概念配一个 ≤2 分钟实验 + 检验问题，用户答对再推进。
-
-W3 目录已建：`ShaderProject/Assets/_Study/W03_Texture/`；建议复制 `W02.unity` 新建 `W03.unity`。
 
 **W2 交付物**（`ShaderProject/Assets/_Study/W02_Lighting/`）：
 

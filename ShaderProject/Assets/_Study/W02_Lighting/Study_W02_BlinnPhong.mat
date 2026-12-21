@@ -30,7 +30,7 @@ Material:
     - _FresnelPower: 8
     - _FresnelStrength: 1
     - _Gloss: 256
-    - _SpecOnly: 1
+    - _SpecOnly: 0
     - _SpecStrength: 1
     m_Colors:
     - _BaseColor: {r: 0.15686275, g: 0.15686275, b: 0.15686275, a: 1}
