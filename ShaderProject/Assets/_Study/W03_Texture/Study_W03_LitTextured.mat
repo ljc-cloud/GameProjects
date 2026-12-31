@@ -38,7 +38,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Ambient: 0.1
-    - _BumpScale: 1
+    - _BumpScale: 2
     - _Gloss: 32
     - _SpecStrength: 1
     - _UseNormalMap: 1

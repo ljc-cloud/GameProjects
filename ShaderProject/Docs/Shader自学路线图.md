@@ -145,11 +145,15 @@
 
 ### 阶段 2 · Shader Graph 熟练（W4–W6）
 
-#### W4 · Shader Graph 基础
+#### W4 · Shader Graph 基础（进行中）
 
-- [ ] 新建 `Shader Graph → URP → Unlit`，认全 Master Stack 的 Vertex/Fragment 两段
-- [ ] 把 W2 的 Blinn-Phong 用节点复刻一遍（这一步会暴露所有"我以为我懂了"的地方）
+- [x] 新建 `Shader Graph → URP → Unlit`，认全 Master Stack 的 Vertex/Fragment 两段
+- [x] 把 W2 的 Blinn-Phong 用节点复刻一遍（这一步会暴露所有"我以为我懂了"的地方）
 - [ ] 练习：属性（Float/Color/Texture）、Subgraph、Preview 窗口、Blackboard 分组
+
+**踩到的两个 Shader Graph 专属坑**
+- **`Main Light Direction` 节点返回的是光传播方向**（`-GetMainLight().direction`，`ShaderGraphFunctions.hlsl`），与手写 URP 的「指向光源」相反 → 要加 `Negate` 节点
+- **某个输入没接线 → 节点用默认值（多为 0）**，画面一片黑；排查靠看端口有没有连线（这次是漫反射路径的第二个 Negate 输入没接）
 
 #### W5 · 从 Unlit 到 Lit
 
