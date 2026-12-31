@@ -120,16 +120,26 @@
 
 验收：能说清 `N·L` 为什么在背面会变成 0、以及为什么高光要用半角向量。
 
-#### W3 · 纹理、法线、色彩
+#### W3 · 纹理、法线、色彩 ✅ 已完成 2026-12-31
 
 学：UV 采样、`sRGB`/Linear、纹理 Import Settings（Normal map 必须选 `Normal map` 类型）、Mipmap 与各向异性、TBN 矩阵。
 
 做：`W03_Texture/`
-- [ ] 基础贴图 + 法线贴图 + 高光贴图的标准材质（手写）
-- [ ] 故意把法线贴图按 `Default` 类型导入，观察光照错误，再改回 `Normal map` 对比
-- [ ] 做一张平铺地面，调 `Tiling/Offset`，理解 `TRANSFORM_TEX`
+- [x] 基础贴图 + 法线贴图 + 高光贴图的标准材质（手写）：`W03_LitTextured`
+- [x] 故意把法线贴图按 `Default` 类型导入，观察光照错误，再改回 `Normal map` 对比（凹凸明显变弱）
+- [x] 做一张平铺地面，调 `Tiling/Offset`，理解 `TRANSFORM_TEX`（Tiling 0 时 UV 恒为 Offset → 纯色）
 
-**阶段验收**：`W03` 的材质在 4 个混合光源下正常。
+**实际产物**
+- `W03_UVColor`（UV 当颜色）、`W03_TextureSample`（采样 + Tiling）、`W03_LitTextured`（基础贴图 + 法线贴图 TBN + 高光贴图 + Blinn-Phong）、`W03_NormalMapVisual`（只显示法线）
+- 测试图：`W03_Checker.png`（棋盘 + 红/绿方向条）、`W03_GlossMap.png`（四段灰度）、`W03_NormalMap.png`（4×4 凸点）
+
+**容易错的点（都已验证）**
+- 法线贴图必须 `Texture Type = Normal map`：Unity 会**关 sRGB** 并把 x 存进 alpha（DXT5nm）；Default 类型下 `UnpackNormal` 解错，凹凸变弱
+- **颜色贴图 sRGB 开，数据贴图 sRGB 关**：GlossMap 作为数据贴图必须关 sRGB（0.5 应该是 0.5，不是被 gamma 转成 0.21）
+- 内置 Cube 六个面的 UV 方向不统一（有的镜像），观察方向性图案时注意
+- 片元着色器的输入 `positionCS.xy` 是像素坐标（W1 的坑，复习时用户已忘，需再提）
+
+**未做的可选项**：材质在 4 个混合光源下正常（需要多光源循环，留到 W7–W9）。
 
 ---
 
