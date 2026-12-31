@@ -28,7 +28,7 @@
 | W0 | 环境与调试：Frame Debugger、深度可视化、报错定位练习 | ✅ 完成 | 2026-12-11 |
 | W1 | 坐标链：模型空间 / 世界空间 / 观察空间 / 屏幕空间 | ✅ 完成 | 2026-12-11 |
 | W2 | 光照数学：法线 / 光照方向 / 点积·Lambert / 高光·Blinn-Phong / Fresnel | ✅ 完成 | 2026-12-21 |
-| W3 | 纹理：UV ✅ / 采样 ✅ / Tiling ✅ / 贴图+光照 ⏳ 待验证 / 法线贴图·色彩空间 未开始 | 🔄 **进行中** | — |
+| W3 | 纹理：UV ✅ / 采样 ✅ / Tiling ✅ / 贴图+光照 ✅ / 高光贴图 ✅ / 法线贴图 ⏳ 接入光照 / 色彩空间 未开始 | 🔄 **进行中** | — |
 | W4–W6 | Shader Graph | ⬜ 未开始 | — |
 | W7–W9 | 手写 URP HLSL | ⬜ 未开始 | — |
 | W10–W12 | 特效与屏幕空间 | ⬜ 未开始 | — |
@@ -45,20 +45,26 @@
 1. **UV** ✅ — `W03_UVColor` 把 UV 当颜色；Cube 每面一套 UV、球是整张展开图（有接缝）
 2. **采样纹理** ✅ — `W03_TextureSample` 用 `SAMPLE_TEXTURE2D` 取 `W03_Checker.png`；确认"没光照是因为根本没算"，不是被贴图替代
 3. **Tiling / Offset** ✅ — 用户答出 `Tiling=(0,0)` 时 UV 恒为 Offset、表面成纯色
+4. **贴图 + 光照** ✅ — `W03_LitTextured`；用户答出贴图只进 diffuse/ambient、高光不用贴图
+5. **高光贴图** ✅ — `_GlossMap` 灰度乘进高光；用户答出全黑图 = 没有高光
+6. **法线贴图** — 已讲编码（R=x, G=y, B=z，0~1 存 -1~1，平坦法线 (0,0,1) → 蓝紫色）与切线空间概念；用户已答对反解 `(255,128,128)` → `(1,0,0)`
 
-**正在做**：贴图 + 光照合并成标准材质雏形。`W03_LitTextured.shader` 已给出（albedo 进漫反射与环境光，高光暂为白色），等用户验证。
+**正在做**：把法线贴图接入光照（`W03_LitTextured` 已升级：TBN + `_BumpScale` + `_UseNormalMap`），等用户验证。
 
 **剩余**：
-- [ ] 法线贴图（切线空间是难点）；故意按 Default 类型导入看错误，再改 Normal map
-- [ ] 高光贴图 / 光滑度贴图
+- [ ] 法线贴图接入光照验证（凹凸明暗、`_UseNormalMap` 0/1、`_BumpScale`）
+- [ ] 故意把法线贴图按 `Default` 类型导入看错误，再改回 `Normal map` 对比
 - [ ] 色彩空间（sRGB / Linear、贴图 Import 设置）
 
 W3 文件（`ShaderProject/Assets/_Study/W03_Texture/`）：
 
 - `W03_UVColor.shader` — UV 当颜色
 - `W03_TextureSample.shader` — 采样贴图 + `TRANSFORM_TEX`
-- `W03_LitTextured.shader` — 贴图 + Lambert/Blinn-Phong 光照
-- `W03_Checker.png` — 256×256 测试棋盘（顶部红条 = v≈1，左侧绿条 = u≈0）
+- `W03_LitTextured.shader` — 贴图 + 法线贴图（TBN）+ 高光贴图 + Blinn-Phong
+- `W03_NormalMapVisual.shader` — 只显示重建后的法线（`_UseMap` 0/1 对比）
+- `W03_Checker.png` — 测试棋盘（顶部红条 = v≈1，左侧绿条 = u≈0）
+- `W03_GlossMap.png` — 四段竖条灰度（0.05/0.35/0.65/0.95）
+- `W03_NormalMap.png` — 4×4 半球凸点法线图（512×512）
 
 做法照旧：先给现象、一个概念配一个 ≤2 分钟实验 + 检验问题，用户答对再推进。
 
