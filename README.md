@@ -16,6 +16,7 @@
 | 管线 | URP **14.0.12**（Forward），Shader Graph 14.0.12 可用 |
 | 工程 | `ShaderProject/` |
 | 路线图 | [`ShaderProject/Docs/Shader自学路线图.md`](ShaderProject/Docs/Shader自学路线图.md) — 14 周计划 + 坑清单 |
+| 复习笔记 | [`ShaderProject/Docs/复习-W0-W3.md`](ShaderProject/Docs/复习-W0-W3.md) — W0–W3 知识点总览 + 自测题 |
 | 远端 | `git@github.com:ljc-cloud/GameProjects.git`，分支 `main` |
 | 提交规范 | 每周一个 commit，`feat(wXX): ...`；每次提交后 `git push` |
 
