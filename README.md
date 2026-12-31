@@ -30,7 +30,8 @@
 | W1 | 坐标链：模型空间 / 世界空间 / 观察空间 / 屏幕空间 | ✅ 完成 | 2026-12-11 |
 | W2 | 光照数学：法线 / 光照方向 / 点积·Lambert / 高光·Blinn-Phong / Fresnel | ✅ 完成 | 2026-12-21 |
 | W3 | 纹理、法线贴图、高光贴图、色彩空间 | ✅ 完成 | 2026-12-31 |
-| W4–W6 | Shader Graph | 🔄 **进行中（W4）** | — |
+| W4 | Shader Graph 基础：Unlit 复刻 Blinn-Phong、Subgraph | ✅ 完成 | 2026-12-31 |
+| W5–W6 | Shader Graph 进阶：Lit、Toon、描边、顶点动画、噪声 | ⬜ 未开始 | — |
 | W7–W9 | 手写 URP HLSL | ⬜ 未开始 | — |
 | W10–W12 | 特效与屏幕空间 | ⬜ 未开始 | — |
 | W13–W14 | 性能与综合 | ⬜ 未开始 | — |
@@ -39,22 +40,27 @@
 
 ---
 
-## 三、下一步：W4 Shader Graph 基础（★ 从这里接）
+## 三、下一步：W5 从 Unlit 到 Lit（★ 从这里接）
 
-**W4 进行中**。已完成：
+**W4 已完成**（2026-12-31）。下一步 W5：改用 URP **Lit** Shader Graph，理解 PBR 的输入。
 
-- 新建 URP Unlit Shader Graph `W04_First`（Blackboard ↔ Properties；Master Stack 的 `Base Color` ↔ 片元着色器的 `return`）
-- 用节点复刻 W2 的 Lambert + Blinn-Phong 高光
+W5 任务（路线图）：
 
-**这一步踩到的坑**：
+- `URP → Lit`：用 `Base Color / Metallic / Smoothness / Normal / Emission` 五个输入做一个金属球和塑料球
+- 做 **Toon 三色阶**：`Smoothstep` 硬切（`Custom Function` 节点或纯节点实现）
+- 加描边（Inverted Hull：沿法线外扩）
+
+**W4 交付物**（`ShaderProject/Assets/_Study/W04_GraphBasic/`）：
+
+- `W04_First.shadergraph` — Unlit + Lambert + Blinn-Phong 高光（节点复刻 W2）
+- `W04_HalfVector.shadersubgraph` — Subgraph：`L + V → Normalize → H`
+- 场景 `W04.unity`、材质 `Shader Graphs_W04_First.mat`
+
+**W4 踩到的坑**：
 
 - Shader Graph 的 **`Main Light Direction` 节点返回的是光传播方向**（`-GetMainLight().direction`），与手写 URP 的「指向光源」相反 → 要加 `Negate` 节点
-- **节点输入没接线 → 用默认值（多为 0）**，画面一片黑；排查靠看端口有没有连线（这次是漫反射路径的第二个 Negate 输入没接）
+- **节点输入没接线 → 用默认值（多为 0）**，画面一片黑；排查靠看端口有没有连线
 - `Space` 下拉在**节点本身上**（默认 World），不在 Graph Inspector
-
-**下一步（W4 最后一项）**：把 Blinn-Phong 包成 **Subgraph**，再试 Blackboard 分组 / Texture 属性 / Preview。
-
-文件：`Assets/_Study/W04_GraphBasic/W04_First.shadergraph` + `Shader Graphs_W04_First.mat`；场景 `W04.unity`。
 
 **W3 交付物**（`ShaderProject/Assets/_Study/W03_Texture/`）：
 
